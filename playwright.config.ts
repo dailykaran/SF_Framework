@@ -38,10 +38,10 @@ if (process.env.LOGGING_ENABLED?.toLowerCase() !== 'false') {
 }
 
 const roles = [
-  { name: 'admin', storageState: '.auth/sf-admin.json', testMatch: '**/sf_admin_user.spec.ts' },
+  { name: 'admin', storageState: '.auth/sf-admin.json', testMatch: '**/*.spec.ts' },
   { name: 'translator', storageState: '.auth/sf-translator.json', testMatch: undefined },
   { name: 'reviewer', storageState: '.auth/sf-reviewer.json', testMatch: undefined },
-  { name: 'cc-checker', storageState: '.auth/sf-cc-checker.json', testMatch: '**/sf_cc_user.spec.ts' },
+  { name: 'cc-checker', storageState: '.auth/sf-cc-checker.json', testMatch: '**/*.spec.ts' },
 ];
 
 const browsers = [
@@ -54,7 +54,7 @@ const browser_role_projects = browsers.flatMap(({ name: browserName, device }) =
   roles.map(({ name: roleName, storageState, testMatch }) => ({
     name: `${browserName}-${roleName}`,
     ...(process.env.CI && testMatch ? { testMatch } : {}),
-    testIgnore: '**/landingPage/**',
+    //testIgnore: ['**/global_auth/**', '**/data/**', '**/login/**'],
     use: { ...device, storageState },
   }))
 );
@@ -62,7 +62,7 @@ const browser_role_projects = browsers.flatMap(({ name: browserName, device }) =
 // Guest profile: no storageState, so pages load as an anonymous visitor (public landing page).
 const guest_projects = browsers.map(({ name: browserName, device }) => ({
   name: `${browserName}-guest`,
-  testMatch: '**/landingPage/**/*.spec.ts',
+  testMatch: '**/**/**/*.spec.ts',
   use: { ...device, storageState: { cookies: [], origins: [] } },
 }));
 
@@ -75,7 +75,7 @@ export default defineConfig({
 
   fullyParallel: true,
   forbidOnly:    !!process.env.CI,
-  retries:       process.env.CI ? 1 : 1,
+  retries:       process.env.CI ? 1 : 0,
   workers:       process.env.CI ? 1 : undefined,
   reporter: reporters,
   timeout: 360_000,

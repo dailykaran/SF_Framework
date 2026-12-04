@@ -20,8 +20,18 @@ export const Selectors = {
     CHAPTER_LIST_BOX: 'mat-option',
     CHAPTER_LIST_BOX_TEXT: 'span.mdc-list-item__primary-text',
     VERSE_SELECT: '#target-text-area usx-para-contents usx-segment',
-    // VERSE_EDITABLE: '#target-text-area usx-para-contents usx-segment',
+    VERSE_FOCUS: '#target-text-area usx-para-contents',
     VERSE_NOT_EDITABLE: '#target-text-area div.ql-editor',
+    VERSE_HIGHLIGHT: '.highlight-segment',
+
+    NEXT_CHAPTER_BUTTON: 'app-book-chapter-chooser [data-test-id="next-chapter"]',
+    PREVIOUS_CHAPTER_BUTTON: 'app-book-chapter-chooser [data-test-id="previous-chapter"]',
+    SF_Note: 'button.insert-note-fab',
+    SF_Note_DIALOG: 'mat-dialog-container h1 .note-thread-icon',
+    SF_NOTE_DIALOG_CONTENT: 'mat-dialog-container .content',
+    SF_NOTE_TEXTAREA: 'mat-form-field textarea.mat-mdc-input-element',
+    SF_NOTE_ADDED: 'display-text-anchor',
+    SF_NOTE_CLOSE_BUTTON: 'mat-dialog-actions button.close-button'
   },
 
   // Synchronization page
@@ -44,6 +54,8 @@ export const Selectors = {
     UNCONNECTED_PROJECT: 'div.user-unconnected-project',
     CONNECT_SUBMIT_BUTTON: '#connect-submit-button',
     CONNECT_PROGRESS: 'mat-progress-bar.progress-bar',
+    AVATAR: 'avatarId',
+    LOGOUT: 'log-out-link',
   },
   SETTINGS: {
     DANGER_ZONE: 'app-settings h2',
@@ -98,6 +110,11 @@ export const Selectors = {
     CHANGE_LINK_BUTTON: 'mat-selection-list mat-list-option',
     COPY_LINK_BUTTON: '.mdc-dialog__actions #copy-btn',
     CLOSE_BUTTON: 'mat-dialog-container h1 button'
+  },
+
+  JOIN_PAGE: {
+    USER_NAME_INPUT: 'input.mat-mdc-input-element',
+    JOINED_PROJECT_NAME: 'mat-toolbar-row .project-name',
   }
 
 } as const;

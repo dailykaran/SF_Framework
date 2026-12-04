@@ -74,7 +74,8 @@ export class MyProjectsPage extends PlaywrightWrapper {
       this.logger.info('SF admin navigate to settings page', { projectName });
       await this.openProjects();
       await this.selectProject(projectName);
-              
+
+      await this.wait('minWait')
       await this.interactWithRole('link', Inputs.LINK.EDIT_REVIEW, 'click');
       await this.smartWait.waitForNetworkIdle();
       await this.interactWithRole('link', Inputs.SETTINGS.PAGE, 'click');
@@ -93,6 +94,15 @@ export class MyProjectsPage extends PlaywrightWrapper {
       await this.interactWithRole('link', Inputs.LINK.EDIT_REVIEW, 'click');
       await this.smartWait.waitForNetworkIdle();
       
+    });
+  }
+
+  async logoutFromProject(): Promise<void> {
+    await test.step(`Logout from project`, async () => {
+      this.logger.info('Logout from project');
+      await this.getById(Selectors.MY_PROJECTS.AVATAR).click();
+      await this.getById(Selectors.MY_PROJECTS.LOGOUT).click();
+      await this.smartWait.waitForNetworkIdle();
     });
   }
 
