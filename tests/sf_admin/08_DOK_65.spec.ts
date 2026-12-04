@@ -25,39 +25,40 @@ test('DOK-65: SF-1891 Two verses are highlighted at the same time after a user o
     await adminRolePages.editReview.navigateToEditReview();
 
     const book = Inputs.BOOKS.LUKE;
-    const chapter1 = '1'
+    const chapter2 = '2'
   
     await adminRolePages.editReview.selectBook(book);   
-    await adminRolePages.editReview.selectChapter(chapter1);
-    await adminRolePages.editReview.wait('minWait');
+    await adminRolePages.editReview.selectChapter(chapter2);
 
     await adminRolePages.editReview.wait('minWait');
-    await adminRolePages.editReview.focusOnVerseBox(1);
-    const highlight = await adminRolePages.editReview.findHighlightForVerse(1);
+    await adminRolePages.editReview.focusOnVerseBox(2);
+    const highlight = await adminRolePages.editReview.findHighlightForVerse(2);
     await expect(highlight).toBeVisible();
     await expect(adminRolePages.editReview.getByClass(Selectors.EDIT_REVIEW.SF_Note)).toBeVisible();
-    await adminRolePages.editReview.openNewSFNoteDialog(1);
-    await adminRolePages.editReview.enterTextInSFNoteDialog('Test note for verse 1');
-    expect((await adminRolePages.editReview.findSFNoteAdded(1)).isVisible()).toBeTruthy();
+    await adminRolePages.editReview.openNewSFNoteDialog(2);
+    await adminRolePages.editReview.enterTextInSFNoteDialog(await adminRolePages.editReview.getRandomVerseText());
+    expect((await adminRolePages.editReview.findSFNoteAdded(2)).isVisible()).toBeTruthy();
 
     await adminRolePages.editReview.navigateToNextChapter();
     await adminRolePages.editReview.wait('minWait');
     await adminRolePages.editReview.navigateToPreviousChapter();
     await adminRolePages.editReview.wait('minWait');
     
-    await adminRolePages.editReview.focusOnVerseBox(1);
-    await adminRolePages.editReview.openExistingSFNoteDialog(1);
-    await adminRolePages.editReview.page.getByText('Close').click();
+    await adminRolePages.editReview.openExistingSFNoteDialog(2);
+    await adminRolePages.editReview.page.waitForSelector(Selectors.EDIT_REVIEW.SF_NOTE_DIALOG_CONTENT);
+    await adminRolePages.editReview.closeNewSFNoteDialog(2);
 
     await adminRolePages.editReview.focusOnVerseBox(3);
     const highlight2 = await adminRolePages.editReview.findHighlightForVerse(3);
     await expect(highlight2).toBeVisible();
     await expect(adminRolePages.editReview.getByClass(Selectors.EDIT_REVIEW.SF_Note)).toBeVisible();
 
-    await expect(await adminRolePages.editReview.findHighlightForVerse(1)).not.toBeVisible();
+    await expect(await adminRolePages.editReview.findHighlightForVerse(2)).not.toBeVisible();
 
-
-    
+    await adminRolePages.editReview.createMultipleSFNotes([3, 4, 5], await adminRolePages.editReview.getRandomVerseText());
+    await adminRolePages.editReview.focusOnVerseBox(5);
+    await adminRolePages.editReview.closeNewSFNoteDialog(5);
+    expect(await adminRolePages.editReview.findHighlightForVerse(5)).toBeVisible();
 
     
 });

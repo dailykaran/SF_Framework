@@ -28,8 +28,10 @@ export const Selectors = {
     PREVIOUS_CHAPTER_BUTTON: 'app-book-chapter-chooser [data-test-id="previous-chapter"]',
     SF_Note: 'button.insert-note-fab',
     SF_Note_DIALOG: 'mat-dialog-container h1 .note-thread-icon',
+    SF_NOTE_DIALOG_CONTENT: 'mat-dialog-container .content',
     SF_NOTE_TEXTAREA: 'mat-form-field textarea.mat-mdc-input-element',
-    SF_NOTE_ADDED: 'display-text-anchor'
+    SF_NOTE_ADDED: 'display-text-anchor',
+    SF_NOTE_CLOSE_BUTTON: 'mat-dialog-actions button.close-button'
   },
 
   // Synchronization page

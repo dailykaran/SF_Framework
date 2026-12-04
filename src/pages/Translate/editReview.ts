@@ -176,8 +176,9 @@ export class EditReviewPage extends PlaywrightWrapper {
   async focusOnVerseBox(verseIndex: number): Promise<void> {
     return await test.step('Focus on verse box', async () => {
       this.logger.info('Focusing on verse box step', { verseIndex });
-      const editor = await this.getByClass(Selectors.EDIT_REVIEW.VERSE_FOCUS).filter({ has: this.page.locator(`[data-segment="verse_1_${verseIndex}"]`)  });
-      await editor.click({force: true});
+      //const editor = await this.getByClass(Selectors.EDIT_REVIEW.VERSE_FOCUS).filter({ has: this.page.locator(`[data-segment="verse_2_${verseIndex}"]`)  });
+      const editor = await this.getByClass(`[data-segment="verse_2_${verseIndex}"]`);
+      await editor.click();
       await this.smartWait.waitForNetworkIdle();
     });
   }
@@ -185,7 +186,7 @@ export class EditReviewPage extends PlaywrightWrapper {
   async findHighlightForVerse(verseIndex: number): Promise<Locator> {
     return await test.step('Find highlight for verse', async () => {
       this.logger.info('Finding highlight for verse step', { verseIndex });
-      const highlight = await this.getByClass(Selectors.EDIT_REVIEW.VERSE_FOCUS).filter({ has: this.page.locator(`${Selectors.EDIT_REVIEW.VERSE_HIGHLIGHT}[data-segment="verse_1_${verseIndex}"]`) });
+      const highlight = await this.getByClass(Selectors.EDIT_REVIEW.VERSE_FOCUS).filter({ has: this.page.locator(`${Selectors.EDIT_REVIEW.VERSE_HIGHLIGHT}[data-segment="verse_2_${verseIndex}"]`) });
       return highlight;
     });
   }
@@ -198,19 +199,29 @@ export class EditReviewPage extends PlaywrightWrapper {
     });
   }
 
+  async closeNewSFNoteDialog(verseIndex: number): Promise<void> {
+    return await test.step('Close SF Note dialog for verse', async () => {
+      this.logger.info('Closing SF Note dialog for verse step', { verseIndex });
+      await this.getByClass(Selectors.EDIT_REVIEW.SF_NOTE_CLOSE_BUTTON).click();
+      await this.smartWait.waitForNetworkIdle();
+      await expect(this.page.getByRole('dialog')).toBeHidden();
+    });
+  } 
+
   async enterTextInSFNoteDialog(text: string): Promise<void> {
     return await test.step('Enter text in SF Note dialog', async () => {
       this.logger.info('Entering text in SF Note dialog step', { text });
       await this.getByClass(Selectors.EDIT_REVIEW.SF_NOTE_TEXTAREA).fill(text);
       await this.interactWithElement('TEXT', 'Save', 'click');
       await this.smartWait.waitForNetworkIdle();
+      await expect(this.page.getByRole('dialog')).toBeHidden();
     });
   }
 
   async openExistingSFNoteDialog(verseIndex: number): Promise<void> {
     return await test.step('Open existing SF Note dialog for verse', async () => {
       this.logger.info('Opening existing SF Note dialog for verse step', { verseIndex });
-      await this.getByClass(Selectors.EDIT_REVIEW.VERSE_SELECT).filter({ has: this.page.locator(`[data-segment="verse_1_${verseIndex}"] ${Selectors.EDIT_REVIEW.SF_NOTE_ADDED}`) }).click();
+      await this.getByClass(`[data-segment="verse_2_${verseIndex}"] ${Selectors.EDIT_REVIEW.SF_NOTE_ADDED}`).click();
       await this.smartWait.waitForNetworkIdle();
     });
   }
@@ -218,8 +229,22 @@ export class EditReviewPage extends PlaywrightWrapper {
   async findSFNoteAdded(verseIndex: number): Promise<Locator> {
     return await test.step('Verify SF Note added for verse', async () => {
       this.logger.info('Verifying SF Note added for verse step', { verseIndex });
-      const noteAdded = await this.getByClass(Selectors.EDIT_REVIEW.VERSE_SELECT).filter({ has: this.page.locator(`[data-segment="verse_1_${verseIndex}"] ${Selectors.EDIT_REVIEW.SF_NOTE_ADDED}`) });
+      const noteAdded = await this.getByClass(Selectors.EDIT_REVIEW.VERSE_SELECT).filter({ has: this.page.locator(`[data-segment="verse_2_${verseIndex}"] ${Selectors.EDIT_REVIEW.SF_NOTE_ADDED}`) });
       return noteAdded;
+    });
+  }
+
+  async createMultipleSFNotes(verseNumberArray: number[], text: string): Promise<void> {
+    return await test.step('Create multiple SF Notes for verses', async () => {
+      this.logger.info('Creating multiple SF Notes for verses step', { verseNumberArray, text });
+      //for (let i = 0; i < verseNumber; i++) {
+      for (const item of verseNumberArray) { 
+        //await this.page.keyboard.press('Tab');
+        await this.focusOnVerseBox(item);
+        await this.openNewSFNoteDialog(item);
+        await this.enterTextInSFNoteDialog(text);
+        await this.page.waitForTimeout(1000);
+      }
     });
   }
 

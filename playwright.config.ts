@@ -54,7 +54,7 @@ const browser_role_projects = browsers.flatMap(({ name: browserName, device }) =
   roles.map(({ name: roleName, storageState, testMatch }) => ({
     name: `${browserName}-${roleName}`,
     ...(process.env.CI && testMatch ? { testMatch } : {}),
-    //testIgnore: ['**/landingPage/**', '**/global_auth/**', '**/data/**', '**/login/**'],
+    //testIgnore: ['**/global_auth/**', '**/data/**', '**/login/**'],
     use: { ...device, storageState },
   }))
 );
